@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Page</title>
+<style>
+body{font-family:Arial; background:#fff7ef; padding:20px;}
+h2{color:#d62828; text-align:center; margin-bottom:20px;}
+form{max-width:500px; margin:auto; background:white; padding:20px; border-radius:10px; box-shadow:0 0 8px rgba(0,0,0,0.2);}
+label{display:block; margin-top:12px; font-weight:bold;}
+input, select, button{width:100%; padding:10px; margin-top:6px; border-radius:5px; border:1px solid #ccc; font-size:14px;}
+button{background:#25D366; color:white; border:none; font-weight:bold; cursor:pointer; margin-top:15px;}
+#total{font-weight:bold; margin-top:10px; font-size:16px; color:#d62828;}
+.item-row{margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<h2>Payment Page</h2>
+
+<form id="paymentForm">
+
+    <!-- Customer Name -->
+    <label>Your Name:</label>
+    <input type="text" name="name" id="name" placeholder="Enter your name" required>
+
+    <!-- Mobile -->
+    <label>Mobile:</label>
+    <input type="tel" name="mobile" id="mobile" placeholder="Enter your mobile number" required>
+
+    <!-- Address -->
+    <label>Address / Delivery Location:</label>
+    <input type="text" name="address" id="address" placeholder="Enter your village/city/house" required>
+
+    <!-- Items Selection -->
+    <label>Select Items:</label>
+    <div id="itemsContainer">
+        <div class="item-row">
+            <select name="item[]">
+                <option value="Karela Chaat" data-price="30">Karela Chaat - ₹30</option>
+                <option value="Pani Puri" data-price="20">Pani Puri - ₹20</option>
+                <option value="Aalu Chaat" data-price="40">Aalu Chaat - ₹40</option>
+                <option value="Samosa" data-price="15">Samosa - ₹15</option>
+            </select>
+            <input type="number" name="quantity[]" value="1" min="1">
+        </div>
+    </div>
+
+    <!-- Add more item -->
+    <button type="button" onclick="addItem()">+ Add Another Item</button>
+
+    <!-- Total cost -->
+    <div id="total">Total: ₹0</div>
+    <h3 style="text-align:center;">Pay via UPI / QR Code</h3>
+<p style="text-align:center;">Scan the QR code below to pay:</p>
+<img src="upi-qr.jpg" alt="Pay via UPI QR" style="width:200px; display:block; margin:auto;">
+<p style="text-align:center;">OR pay via UPI ID: <strong>kmr.kshivam@okaxis</strong></p>
+
+    <button type="button" onclick="sendWhatsApp()">Confirm & Send Order</button>
+</form>
+
+<script>
+// Add another item row
+function addItem(){
+    const container = document.getElementById('itemsContainer');
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML = `
+        <select name="item[]">
+            <option value="Karela Chaat" data-price="30">Karela Chaat - ₹30</option>
+            <option value="Pani Puri" data-price="20">Pani Puri - ₹20</option>
+            <option value="Aalu Chaat" data-price="40">Aalu Chaat - ₹40</option>
+            <option value="Samosa" data-price="15">Samosa - ₹15</option>
+        </select>
+        <input type="number" name="quantity[]" value="1" min="1">
+    `;
+    container.appendChild(row);
+    updateTotal();
+}
+
+// Calculate total
+function updateTotal(){
+    let total = 0;
+    const rows = document.querySelectorAll('.item-row');
+    rows.forEach(row=>{
+        const select = row.querySelector('select');
+        const price = parseInt(select.selectedOptions[0].dataset.price);
+        const qty = parseInt(row.querySelector('input').value);
+        total += price * qty;
+    });
+    document.getElementById('total').innerText = 'Total: ₹' + total;
+}
+
+// Update total on change
+document.getElementById('itemsContainer').addEventListener('input', updateTotal);
+updateTotal();
+
+// WhatsApp auto message
+function sendWhatsApp(){
+    const name = document.getElementById('name').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const address = document.getElementById('address').value.trim();
+    if(name === "" || mobile === "" || address === ""){ 
+        alert("Name, Mobile & Address required"); 
+        return; 
+    }
+
+    let message = `📋 *Shivam Chat Center Order*\n`;
+    message += `👤 Name: ${name}\n📞 Mobile: ${mobile}\n📍 Address: ${address}\n\n`;
+    message += `🛒 Items:\n`;
+
+    const rows = document.querySelectorAll('.item-row');
+    let total = 0;
+    rows.forEach(row=>{
+        const select = row.querySelector('select');
+        const qty = row.querySelector('input').value;
+        const price = parseInt(select.selectedOptions[0].dataset.price);
+        total += price * qty;
+        message += `${select.value} x ${qty} = ₹${price*qty}\n`;
+    });
+
+    message += `\n💰 Total: ₹${total}`;
+
+    const waURL = `https://wa.link/5fnin3?text=${encodeURIComponent(message)}`;
+    window.open(waURL, '_blank');
+}
+</script>
+
+</body>
+</html>

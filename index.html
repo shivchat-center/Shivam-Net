@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivam Chat Center</title>
+
+<style>
+/* Reset & Body */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:#fff7ef;}
+
+/* Banner */
+header img{width:100%;max-height:220px;object-fit:cover;border-radius:0 0 15px 15px;}
+
+/* Heading */
+h1{text-align:center;margin:10px 0 0;color:#d62828;}
+.tagline{text-align:center;font-size:14px;margin-bottom:10px;}
+
+/* Items grid */
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px;}
+.item{background:#fff;border-radius:10px;box-shadow:0 0 6px rgba(0,0,0,0.2);text-align:center;padding:8px;}
+.item img{width:100%;height:130px;object-fit:cover;border-radius:8px;}
+.item h3{margin:6px 0 2px;font-size:16px;}
+.item p{font-size:14px;color:#444;}
+
+/* Buy Now button */
+.buy-now{display:inline-block;margin-left:8px;padding:4px 8px;background:#d62828;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;}
+.buy-now:hover{background:#b71c1c;}
+
+/* WhatsApp Button */
+.whatsapp{position:fixed;bottom:15px;right:15px;background:#25D366;color:white;padding:12px 16px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 0 10px rgba(0,0,0,0.3);}
+
+/* Footer */
+footer{background:#333;color:white;text-align:center;padding:8px;font-size:13px;}
+</style>
+</head>
+<body>
+
+<!-- Banner -->
+<header>
+<img src="banner.jpg" alt="Shivam Chat Center Banner">
+</header>
+
+<!-- Heading & Tagline -->
+<h1>Shivam Chat Center</h1>
+<p class="tagline">Swad jo yaad rahe 😋</p>
+
+<!-- Items -->
+<div class="items">
+
+<div class="item">
+<img src="karela.jpg" alt="Karela Chaat">
+<h3>Karela Chaat</h3>
+<p>₹30 <a href="payment.html?item=Karela%20Chaat&price=30" class="buy-now">Buy Now</a></p>
+</div>
+
+<div class="item">
+<img src="panipuri.jpg" alt="Pani Puri">
+<h3>Pani Puri</h3>
+<p>₹20 <a href="payment.html?item=Pani%20Puri&price=20" class="buy-now">Buy Now</a></p>
+</div>
+
+<div class="item">
+<img src="aaluchat.jpg" alt="Aalu Chaat">
+<h3>Aalu Chaat</h3>
+<p>₹40 <a href="payment.html?item=Aalu%20Chaat&price=40" class="buy-now">Buy Now</a></p>
+</div>
+
+<div class="item">
+<img src="samosa.jpg" alt="Samosa">
+<h3>Samosa</h3>
+<p>₹15 <a href="payment.html?item=Samosa&price=15" class="buy-now">Buy Now</a></p>
+</div>
+
+</div>
+
+<!-- WhatsApp Order -->
+<a class="whatsapp" href="https://wa.link/5fnin3" target="_blank">
+📲 Order on WhatsApp
+</a>
+
+<!-- Footer -->
+<footer>
+📍 Near Bus Stand | ⏰ 12 PM – 7 PM | 📞 8963920787
+</footer>
+
+</body>
+<footer style="background:#333; color:white; text-align:center; padding:15px; font-size:14px; border-top:2px solid #d62828; margin-top:20px;">
+
+  <!-- Address & Timing -->
+  <p>📍 Near Bus Stand | ⏰ 12 PM – 7 PM</p>
+  <p>📞 Mobile: 8963920787</p>
+
+  <!-- Email (optional) -->
+  <p>✉️ Email: <a href="mailto:shivamchat@example.com" style="color:#fff; text-decoration:underline;">shivamchat@example.com</a></p>
+
+  <!-- Social Links -->
+  <p>
+    <a href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fdirect%2Finbox%2F%3Fhl%3Den%26__coig_login%3D1#" target="_blank" style="color:white; margin:0 8px;">Instagram</a> |
+    <a href="https://youtube.com/@creativewithsk?si=ybEA9veeyNOZWjAr" target="_blank" style="color:white; margin:0 8px;">YouTube</a> |
+    <a href="https://wa.link/5fnin3" target="_blank" style="color:white; margin:0 8px;">WhatsApp</a>
+  </p>
+
+  <p>© 2026 Shivam Chat Center</p>
+</footer>
+</html>
